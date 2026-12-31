@@ -6,12 +6,12 @@ Dodatek Kodi katalogujący oficjalne polskie źródła telewizji, VOD i radia.
 - **Telewizja Polska** – oficjalne serwisy TVP: TVP VOD na żywo, TVP Sport, TVP Info i TVP Polonia.
 - **VOD** – TVP VOD oraz Ninateka.
 - **Radio** – Polskie Radio, podcasty i Polskie Radio Dzieciom.
-- **EPG i playlisty** – informacja o obsłudze M3U/XMLTV.
+- **EPG i playlisty** – publiczny polski przewodnik XMLTV z EPG.OVH: 5 dni (`https://epg.ovh/pl.xml`) lub 10 dni z archiwum (`https://epg.ovh/plar.xml`).
 
 Linki otwierają oficjalne strony nadawców. Dodatek nie hostuje transmisji i nie wyciąga prywatnych adresów strumieni.
 
 ## Ważne ograniczenie
-W repozytorium nie ma jeszcze własnej playlisty M3U ani przewodnika XMLTV. Nie tworzymy fikcyjnych playlist: adres strony WWW nie jest adresem strumienia IPTV. M3U i EPG zostaną dodane po potwierdzeniu legalnego, publicznego źródła danych i zgodności z warunkami nadawcy.
+KRASNAL ACADEMY udostępnia odnośniki do publicznego EPG XMLTV EPG.OVH. Przewodnik nie zawiera transmisji ani playlisty M3U. Aby użyć go w Kodi, skonfiguruj adres XMLTV w dodatku PVR IPTV Simple Client i dopasuj identyfikatory kanałów do swojej legalnej playlisty. Sprawdź warunki korzystania z zewnętrznego źródła.
 
 TVP VOD zawiera zarówno materiały bezpłatne, jak i płatne; dostępność kanałów może zależeć od logowania, lokalizacji lub pakietu. Ninateka deklaruje bezpłatny dostęp do swoich materiałów.
 

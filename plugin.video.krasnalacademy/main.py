@@ -27,15 +27,19 @@ CATALOG = {
         ("Polskie Radio - podcasty", "Oficjalna biblioteka audycji i podcastów.", "https://podcasty.polskieradio.pl/"),
         ("Polskie Radio Dzieciom", "Oficjalna antena i materiały dla dzieci.", "https://www.polskieradio.pl/18"),
     ],
+    "EPG i playlisty": [
+        ("Polskie EPG XMLTV - 5 dni", "Publiczny, darmowy przewodnik EPG od EPG.OVH. Dodaj ten adres w ustawieniach EPG dodatku PVR IPTV Simple Client i dopasuj identyfikatory kanałów do własnej, legalnej playlisty.", "https://epg.ovh/pl.xml"),
+        ("Polskie EPG XMLTV - 10 dni", "Wariant z 10-dniowym przewodnikiem i 5-dniowym archiwum. Wymaga playlisty z pasującymi identyfikatorami kanałów.", "https://epg.ovh/plar.xml"),
+    ],
 }
 
 INFO = {
     "EPG i playlisty": (
-        "Dodatek nie publikuje jeszcze własnej playlisty M3U ani XMLTV. "
-        "Nie wpisujemy adresów stron WWW jako strumieni TV, bo to nie są playlisty. "
-        "Dodamy M3U/EPG dopiero po znalezieniu oficjalnych, publicznych źródeł "
-        "i potwierdzeniu prawa do ich wykorzystania. "
-        "Do obsługi własnej legalnej playlisty w Kodi służy PVR IPTV Simple Client."
+        "Dostępne jest publiczne EPG XMLTV od EPG.OVH: https://epg.ovh/pl.xml "
+        "(5 dni) oraz https://epg.ovh/plar.xml (10 dni z archiwum). "
+        "W Kodi dodaj adres w ustawieniach EPG dodatku PVR IPTV Simple Client. "
+        "Identyfikatory kanałów EPG muszą pasować do identyfikatorów w Twojej legalnej "
+        "playliście M3U. KRASNAL ACADEMY nie dostarcza playlisty M3U ani transmisji."
     ),
     "Informacje i zasady": (
         "KRASNAL ACADEMY kataloguje oficjalne serwisy nadawców. "

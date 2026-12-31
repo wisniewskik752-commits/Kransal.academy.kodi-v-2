@@ -42,6 +42,16 @@ def main():
     shutil.copy2(plugin_zip, DIST / plugin_zip.name)
     shutil.copy2(ROOT / "krasnal.m3u", DIST / "krasnal.m3u")
     shutil.copy2(ROOT / "epg_sources.txt", DIST / "epg_sources.txt")
+    # GitHub Pages does not generate directory listings; Kodi needs an HTML
+    # index containing links to downloadable add-on archives.
+    zip_links = []
+    for archive, _ in built:
+        zip_links.append(f'<li><a href="{archive.name}">{archive.name}</a></li>')
+    (DIST / "zips" / "index.html").write_text(
+        "<!doctype html><html lang='pl'><meta charset='utf-8'><title>KRASNAL ACADEMY ZIPs</title><body><h1>KRASNAL ACADEMY</h1><ul>"
+        + "".join(zip_links) + "</ul></body></html>", encoding="utf-8"
+    )
+    (DIST / ".nojekyll").write_text("", encoding="utf-8")
     (DIST / "index.html").write_text("""<!doctype html>
 <html lang="pl">
 <head>
@@ -62,13 +72,13 @@ a.secondary{background:#34445d}.note{font-size:.92rem;color:#cbd3e1}
 <section class="card">
 <h2>1. Pobierz repozytorium Kodi</h2>
 <p>Otwórz ten link w przeglądarce telefonu i pobierz plik ZIP. Nie dodawaj adresu tej strony jako źródła plików w Kodi, ponieważ GitHub Pages nie udostępnia listy katalogu.</p>
-<a href="repository.krasnalacademy-0.2.0.zip" download>Pobierz ZIP repozytorium 0.2.0</a>
+<a href="repository.krasnalacademy-0.2.0.zip" download>Pobierz ZIP repozytorium 0.2.0</a>\n<a class="secondary" href="https://raw.githubusercontent.com/wisniewskik752-commits/Kransal.academy.kodi-v-2/main/repository.krasnalacademy/repository.krasnalacademy-0.2.0.zip">Zapasowy link ZIP repozytorium</a>
 <p class="note">W Kodi wybierz: Dodatki → Instaluj z pliku ZIP → Download → repository.krasnalacademy-0.2.0.zip.</p>
 </section>
 <section class="card">
 <h2>2. Zainstaluj dodatek TV</h2>
 <p>Po zainstalowaniu repozytorium otwórz je w Kodi i zainstaluj KRASNAL ACADEMY TV. Możesz też pobrać dodatek bezpośrednio:</p>
-<a class="secondary" href="plugin.video.krasnalacademy-0.5.0.zip" download>Pobierz ZIP dodatku TV 0.5.0</a>
+<a class="secondary" href="plugin.video.krasnalacademy-0.5.0.zip" download>Pobierz ZIP dodatku TV 0.5.0</a>\n<a class="secondary" href="https://raw.githubusercontent.com/wisniewskik752-commits/Kransal.academy.kodi-v-2/main/plugin.video.krasnalacademy/plugin.video.krasnalacademy-0.5.0.zip">Zapasowy link ZIP dodatku TV</a>
 </section>
 <section class="card">
 <h2>Pliki dodatkowe</h2>

@@ -1,28 +1,21 @@
 # KRASNAL ACADEMY V2
 
-Dodatek Kodi katalogujący oficjalne polskie źródła telewizji, VOD i radia.
+Dodatek Kodi z playlistą M3U, publicznymi transmisjami HLS, polskim EPG XMLTV i katalogiem oficjalnych usług TV/VOD.
 
-## Dostępne sekcje
-- **Telewizja Polska** – oficjalne serwisy TVP: TVP VOD na żywo, TVP Sport, TVP Info i TVP Polonia.
-- **VOD** – TVP VOD oraz Ninateka.
-- **Radio** – Polskie Radio, podcasty i Polskie Radio Dzieciom.
-- **EPG i playlisty** – publiczny polski przewodnik XMLTV z EPG.OVH: 5 dni (`https://epg.ovh/pl.xml`) lub 10 dni z archiwum (`https://epg.ovh/plar.xml`).
+## Pliki
+- `krasnal.m3u` - publiczne strumienie testowe do odtwarzania w Kodi.
+- `epg_sources.txt` - polskie źródła XMLTV: EPG.OVH.
+- ZIP dodatku zawiera kopię playlisty w `resources/krasnal.m3u`.
 
-Linki otwierają oficjalne strony nadawców. Dodatek nie hostuje transmisji i nie wyciąga prywatnych adresów strumieni.
+## Ważne
+Playlista zawiera obecnie tylko dwa publiczne strumienie: 4FUN TV i TVT. Ich dostępność może się zmienić; nie gwarantujemy ciągłości działania. Nie dodajemy prywatnych ani nieautoryzowanych transmisji. Kanały premium są wskazywane przez oficjalne strony operatorów i wymagają legalnego pakietu.
 
-## Ważne ograniczenie
-KRASNAL ACADEMY udostępnia odnośniki do publicznego EPG XMLTV EPG.OVH. Przewodnik nie zawiera transmisji ani playlisty M3U. Aby użyć go w Kodi, skonfiguruj adres XMLTV w dodatku PVR IPTV Simple Client i dopasuj identyfikatory kanałów do swojej legalnej playlisty. Sprawdź warunki korzystania z zewnętrznego źródła.
+EPG:
+- https://epg.ovh/pl.xml
+- https://epg.ovh/plar.xml
 
-TVP VOD zawiera zarówno materiały bezpłatne, jak i płatne; dostępność kanałów może zależeć od logowania, lokalizacji lub pakietu. Ninateka deklaruje bezpłatny dostęp do swoich materiałów.
+Nie każdy kanał w playliście musi mieć dopasowany identyfikator w zewnętrznym EPG. Buforowanie kontroluje Kodi i serwer streamu; dodatek nie wymusza agresywnego globalnego cache na Androidzie.
 
-## Zasady
-- Wyłącznie oficjalne strony i legalne źródła.
-- Treści wymagające abonamentu są dostępne wyłącznie w oficjalnej usłudze i na warunkach dostawcy.
-- Brak obchodzenia DRM, logowania, paywalli i zabezpieczeń.
-- Brak nieautoryzowanych playlist i streamów.
-
-## Budowanie i testy
-```bash
-python3 -m unittest discover -s tests -v
-python3 tools/build_repo.py
-```
+## Budowanie
+`python3 -m unittest discover -s tests -v`
+`python3 tools/build_repo.py`

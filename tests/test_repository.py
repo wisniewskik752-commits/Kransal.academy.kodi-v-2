@@ -1,0 +1,67 @@
+from pathlib import Path
+import hashlib
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build_repo
+
+ADDONS = ("plugin.video.krasnalacademy", "repository.krasnalacademy")
+
+
+class RepositoryTests(unittest.TestCase):
+    def test_addon_xml_is_valid_and_ids_match_directories(self):
+        for addon_id in ADDONS:
+            with self.subTest(addon=addon_id):
+                metadata = ET.parse(ROOT / addon_id / "addon.xml").getroot()
+                self.assertEqual(metadata.tag, "addon")
+                self.assertEqual(metadata.attrib.get("id"), addon_id)
+                self.assertTrue(metadata.attrib.get("version"))
+
+    def test_plugin_entry_point_exists_and_compiles(self):
+        entry = ROOT / "plugin.video.krasnalacademy" / "main.py"
+        self.assertTrue(entry.is_file())
+        compile(entry.read_text(encoding="utf-8"), str(entry), "exec")
+
+    def test_repository_builder_creates_valid_indexes_and_archives(self):
+        original_dist = build_repo.DIST
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                build_repo.DIST = Path(tmp) / "dist"
+                build_repo.main()
+                dist = build_repo.DIST
+
+                index = dist / "addons.xml"
+                checksum = dist / "addons.xml.md5"
+                self.assertTrue(index.is_file())
+                self.assertTrue(checksum.is_file())
+                index_bytes = index.read_bytes()
+                self.assertEqual(
+                    checksum.read_text(encoding="ascii"),
+                    hashlib.md5(index_bytes).hexdigest(),
+                )
+
+                indexed = ET.fromstring(index_bytes)
+                indexed_ids = {node.attrib["id"] for node in indexed.findall("addon")}
+                self.assertEqual(indexed_ids, set(ADDONS))
+
+                for addon_id in ADDONS:
+                    metadata = ET.parse(ROOT / addon_id / "addon.xml").getroot()
+                    version = metadata.attrib["version"]
+                    archive = dist / "zips" / addon_id / f"{addon_id}-{version}.zip"
+                    self.assertTrue(archive.is_file(), str(archive))
+                    with zipfile.ZipFile(archive) as package:
+                        names = set(package.namelist())
+                        self.assertIn(f"{addon_id}/addon.xml", names)
+                        if addon_id == "plugin.video.krasnalacademy":
+                            self.assertIn(f"{addon_id}/main.py", names)
+            finally:
+                build_repo.DIST = original_dist
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -76,6 +76,8 @@ class RepositoryTests(unittest.TestCase):
                 self.assertTrue((dist / "epg_sources.txt").is_file())
                 landing = (dist / "index.html").read_text(encoding="utf-8")
                 self.assertIn("repository.krasnalacademy-0.2.0.zip", landing)
+                self.assertIn("nie udostępnia listy katalogu", landing)
+                self.assertIn("Pobierz ZIP repozytorium", landing)
                 self.assertIn("plugin.video.krasnalacademy-0.5.0.zip", landing)
                 self.assertIn("krasnal.m3u", landing)
             finally:

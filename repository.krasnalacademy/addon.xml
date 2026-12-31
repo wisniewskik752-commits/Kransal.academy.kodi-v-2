@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.krasnalacademy" name="KRASNAL ACADEMY Repository" version="0.1.0" provider-name="KRASNAL ACADEMY">
+  <requires><import addon="xbmc.addon" version="12.0.0"/></requires>
+  <extension point="xbmc.addon.repository" name="KRASNAL ACADEMY Repository">
+    <dir>
+      <info compressed="false">https://wisniewskik752-commits.github.io/Kransal.academy.kodi-v-2/addons.xml</info>
+      <checksum>https://wisniewskik752-commits.github.io/Kransal.academy.kodi-v-2/addons.xml.md5</checksum>
+      <datadir zip="true">https://wisniewskik752-commits.github.io/Kransal.academy.kodi-v-2/zips/</datadir>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="pl_PL">Oficjalne repozytorium KRASNAL ACADEMY</summary>
+    <description lang="pl_PL">Repozytorium dodatków Kodi KRASNAL ACADEMY.</description>
+    <platform>all</platform><license>MIT</license>
+    <website>https://github.com/wisniewskik752-commits/Kransal.academy.kodi-v-2</website>
+  </extension>
+</addon>

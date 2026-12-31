@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.krasnalacademy" name="KRASNAL ACADEMY" version="0.3.0" provider-name="KRASNAL ACADEMY">
+<addon id="plugin.video.krasnalacademy" name="KRASNAL ACADEMY" version="0.4.0" provider-name="KRASNAL ACADEMY">
   <requires><import addon="xbmc.python" version="3.0.0"/></requires>
   <extension point="xbmc.python.pluginsource" library="main.py"><provides>video</provides></extension>
   <extension point="xbmc.addon.metadata">
-    <summary lang="pl_PL">Katalog legalnych polskich źródeł TV, VOD i radia</summary>
-    <description lang="pl_PL">Menu oficjalnych serwisów nadawców, katalog VOD i radia. Nie udostępnia nieautoryzowanych transmisji ani nie omija zabezpieczeń.</description>
+    <summary lang="pl_PL">Wyszukiwarka polskich kanałów i katalog legalnych platform TV</summary>
+    <description lang="pl_PL">Menu KRASNAL ACADEMY z wyszukiwaniem kanałów, oficjalnymi platformami bezpłatnymi i płatnymi, VOD, radiem oraz informacjami EPG/M3U. Nie udostępnia nieautoryzowanych transmisji ani nie omija zabezpieczeń.</description>
     <platform>all</platform><license>MIT</license>
     <website>https://github.com/wisniewskik752-commits/Kransal.academy.kodi-v-2</website>
     <source>https://github.com/wisniewskik752-commits/Kransal.academy.kodi-v-2</source>

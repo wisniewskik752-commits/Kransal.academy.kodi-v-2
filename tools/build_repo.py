@@ -43,14 +43,40 @@ def main():
     shutil.copy2(ROOT / "krasnal.m3u", DIST / "krasnal.m3u")
     shutil.copy2(ROOT / "epg_sources.txt", DIST / "epg_sources.txt")
     (DIST / "index.html").write_text("""<!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KRASNAL ACADEMY</title></head>
-<body><h1>KRASNAL ACADEMY</h1><p>Repozytorium dodatków Kodi.</p>
-<h2>Instalacja</h2><ul>
-<li><a href="repository.krasnalacademy-0.2.0.zip">ZIP repozytorium Kodi (najpierw zainstaluj ten plik)</a></li>
-<li><a href="plugin.video.krasnalacademy-0.5.0.zip">ZIP dodatku KRASNAL ACADEMY - nasza telewizja</a></li>
-</ul><h2>Pliki</h2><ul>
-<li><a href="krasnal.m3u">Playlista M3U</a></li><li><a href="epg_sources.txt">Źródła EPG</a></li>
-<li><a href="addons.xml">addons.xml</a></li><li><a href="addons.xml.md5">addons.xml.md5</a></li></ul></body></html>""", encoding="utf-8")
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRASNAL ACADEMY</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#101522;color:#f4f6fb;font:16px system-ui,sans-serif}
+main{max-width:760px;margin:40px auto;padding:24px}h1{font-size:2rem;color:#79e0bd}
+p{line-height:1.6;color:#cbd3e1}.card{background:#1b2638;border:1px solid #34445d;border-radius:16px;padding:20px;margin:18px 0}
+a{display:block;background:#247c68;color:white;text-decoration:none;padding:15px 18px;border-radius:10px;margin:12px 0;font-weight:700}
+a.secondary{background:#34445d}.note{font-size:.92rem;color:#cbd3e1}
+</style>
+</head>
+<body><main>
+<h1>KRASNAL ACADEMY</h1>
+<p>Oficjalne pliki instalacyjne dodatków Kodi.</p>
+<section class="card">
+<h2>1. Pobierz repozytorium Kodi</h2>
+<p>Otwórz ten link w przeglądarce telefonu i pobierz plik ZIP. Nie dodawaj adresu tej strony jako źródła plików w Kodi, ponieważ GitHub Pages nie udostępnia listy katalogu.</p>
+<a href="repository.krasnalacademy-0.2.0.zip" download>Pobierz ZIP repozytorium 0.2.0</a>
+<p class="note">W Kodi wybierz: Dodatki → Instaluj z pliku ZIP → Download → repository.krasnalacademy-0.2.0.zip.</p>
+</section>
+<section class="card">
+<h2>2. Zainstaluj dodatek TV</h2>
+<p>Po zainstalowaniu repozytorium otwórz je w Kodi i zainstaluj KRASNAL ACADEMY TV. Możesz też pobrać dodatek bezpośrednio:</p>
+<a class="secondary" href="plugin.video.krasnalacademy-0.5.0.zip" download>Pobierz ZIP dodatku TV 0.5.0</a>
+</section>
+<section class="card">
+<h2>Pliki dodatkowe</h2>
+<a class="secondary" href="krasnal.m3u">Playlista M3U</a>
+<a class="secondary" href="epg_sources.txt">Źródła EPG</a>
+<a class="secondary" href="addons.xml">Lista dodatków (addons.xml)</a>
+</section>
+</main></body></html>""", encoding="utf-8")
     print(f"Repository built in {DIST}")
 
 if __name__ == "__main__":

@@ -1,0 +1,7 @@
+#EXTM3U
+# KRASNAL ACADEMY - publiczne strumienie testowe; dostępność może się zmieniać
+# Kanały premium są dostępne wyłącznie w oficjalnych aplikacjach operatorów.
+#EXTINF:-1 tvg-name="4FUN TV" group-title="Muzyka",4FUN TV
+https://stream.4fun.tv:8888/hls/4f_high/index.m3u8
+#EXTINF:-1 tvg-name="TVT" group-title="Regionalne",TVT
+https://live.streamtvt.pl/LiveAppStreamTVT/streams/853271271313930867905724.m3u8

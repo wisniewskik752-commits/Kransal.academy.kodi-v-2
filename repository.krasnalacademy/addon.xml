@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.krasnalacademy" name="KRASNAL ACADEMY Repository" version="0.1.0" provider-name="KRASNAL ACADEMY">
+<addon id="repository.krasnalacademy" name="KRASNAL ACADEMY Repository" version="0.2.0" provider-name="KRASNAL ACADEMY">
   <requires><import addon="xbmc.addon" version="12.0.0"/></requires>
   <extension point="xbmc.addon.repository" name="KRASNAL ACADEMY Repository">
     <dir>

@@ -1,0 +1,5 @@
+# KRASNAL ACADEMY - źródła EPG XMLTV
+# Wybierz jeden adres XMLTV w Kodi / PVR IPTV Simple Client.
+# Dostępność kanałów i identyfikatorów zależy od dostawcy EPG.
+https://epg.ovh/pl.xml
+https://epg.ovh/plar.xml

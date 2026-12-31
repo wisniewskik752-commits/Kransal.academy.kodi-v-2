@@ -27,6 +27,12 @@ class RepositoryTests(unittest.TestCase):
         self.assertTrue(entry.is_file())
         compile(entry.read_text(encoding="utf-8"), str(entry), "exec")
 
+    def test_plugin_lists_public_polish_epg_sources(self):
+        source = (ROOT / "plugin.video.krasnalacademy" / "main.py").read_text(encoding="utf-8")
+        self.assertIn("https://epg.ovh/pl.xml", source)
+        self.assertIn("https://epg.ovh/plar.xml", source)
+        self.assertIn("PVR IPTV Simple Client", source)
+
     def test_repository_builder_creates_valid_indexes_and_archives(self):
         original_dist = build_repo.DIST
         with tempfile.TemporaryDirectory() as tmp:

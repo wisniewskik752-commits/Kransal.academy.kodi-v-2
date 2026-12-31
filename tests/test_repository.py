@@ -63,14 +63,20 @@ class RepositoryTests(unittest.TestCase):
                         if addon_id == "plugin.video.krasnalacademy":
                             self.assertIn(f"{addon_id}/main.py", names)
                             self.assertIn(f"{addon_id}/resources/krasnal.m3u", names)
-                self.assertTrue((dist / "krasnal.m3u").is_file())
-                self.assertTrue((dist / "epg_sources.txt").is_file())
+                plugin_root_zip = dist / "plugin.video.krasnalacademy-0.5.0.zip"
                 repository_zip = dist / "repository.krasnalacademy-0.2.0.zip"
+                self.assertTrue(plugin_root_zip.is_file())
                 self.assertTrue(repository_zip.is_file())
+                with zipfile.ZipFile(plugin_root_zip) as package:
+                    self.assertIn("plugin.video.krasnalacademy/addon.xml", package.namelist())
+                    self.assertIn("plugin.video.krasnalacademy/main.py", package.namelist())
                 with zipfile.ZipFile(repository_zip) as package:
                     self.assertIn("repository.krasnalacademy/addon.xml", package.namelist())
+                self.assertTrue((dist / "krasnal.m3u").is_file())
+                self.assertTrue((dist / "epg_sources.txt").is_file())
                 landing = (dist / "index.html").read_text(encoding="utf-8")
                 self.assertIn("repository.krasnalacademy-0.2.0.zip", landing)
+                self.assertIn("plugin.video.krasnalacademy-0.5.0.zip", landing)
                 self.assertIn("krasnal.m3u", landing)
             finally:
                 build_repo.DIST = original_dist

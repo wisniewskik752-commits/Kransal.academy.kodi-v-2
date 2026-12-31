@@ -1,20 +1,28 @@
 # KRASNAL ACADEMY V2
 
-Projekt dodatku Kodi do katalogowania polskich źródeł TV, VOD i radia oraz przygotowywania list M3U i EPG.
+Dodatek Kodi katalogujący oficjalne polskie źródła telewizji, VOD i radia.
+
+## Dostępne sekcje
+- **Telewizja Polska** – oficjalne serwisy TVP: TVP VOD na żywo, TVP Sport, TVP Info i TVP Polonia.
+- **VOD** – TVP VOD oraz Ninateka.
+- **Radio** – Polskie Radio, podcasty i Polskie Radio Dzieciom.
+- **EPG i playlisty** – informacja o obsłudze M3U/XMLTV.
+
+Linki otwierają oficjalne strony nadawców. Dodatek nie hostuje transmisji i nie wyciąga prywatnych adresów strumieni.
+
+## Ważne ograniczenie
+W repozytorium nie ma jeszcze własnej playlisty M3U ani przewodnika XMLTV. Nie tworzymy fikcyjnych playlist: adres strony WWW nie jest adresem strumienia IPTV. M3U i EPG zostaną dodane po potwierdzeniu legalnego, publicznego źródła danych i zgodności z warunkami nadawcy.
+
+TVP VOD zawiera zarówno materiały bezpłatne, jak i płatne; dostępność kanałów może zależeć od logowania, lokalizacji lub pakietu. Ninateka deklaruje bezpłatny dostęp do swoich materiałów.
 
 ## Zasady
-- Wyłącznie legalne źródła i oficjalne odnośniki.
-- Treści wymagające abonamentu działają wyłącznie przez oficjalną usługę i konto użytkownika.
-- Projekt nie obchodzi DRM, logowania, paywalli ani zabezpieczeń transmisji.
-- Nie zawiera pirackich playlist ani nieautoryzowanych streamów.
+- Wyłącznie oficjalne strony i legalne źródła.
+- Treści wymagające abonamentu są dostępne wyłącznie w oficjalnej usłudze i na warunkach dostawcy.
+- Brak obchodzenia DRM, logowania, paywalli i zabezpieczeń.
+- Brak nieautoryzowanych playlist i streamów.
 
-## Struktura
-- `plugin.video.krasnalacademy/` – źródło dodatku Kodi.
-- `repository.krasnalacademy/` – metadane repozytorium Kodi.
-- `tools/build_repo.py` – skrypt budujący paczki ZIP i indeks repozytorium.
-
-## Status
-Wersja startowa. Interfejs jest szkieletem; źródła i EPG będą dodawane po sprawdzeniu pochodzenia i warunków użycia.
-
-## Budowanie
-Uruchom `python3 tools/build_repo.py`. Wyniki znajdą się w katalogu `dist/`.
+## Budowanie i testy
+```bash
+python3 -m unittest discover -s tests -v
+python3 tools/build_repo.py
+```

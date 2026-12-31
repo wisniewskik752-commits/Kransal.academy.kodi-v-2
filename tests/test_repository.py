@@ -65,6 +65,14 @@ class RepositoryTests(unittest.TestCase):
                         self.assertIn(f"{addon_id}/addon.xml", names)
                         if addon_id == "plugin.video.krasnalacademy":
                             self.assertIn(f"{addon_id}/main.py", names)
+
+                self.assertTrue((dist / "index.html").is_file())
+                repository_zip = dist / "repository.krasnalacademy-0.2.0.zip"
+                self.assertTrue(repository_zip.is_file())
+                with zipfile.ZipFile(repository_zip) as package:
+                    self.assertIn("repository.krasnalacademy/addon.xml", package.namelist())
+                landing = (dist / "index.html").read_text(encoding="utf-8")
+                self.assertIn("repository.krasnalacademy-0.2.0.zip", landing)
             finally:
                 build_repo.DIST = original_dist
 

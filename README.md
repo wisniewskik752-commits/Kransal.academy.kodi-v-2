@@ -33,3 +33,9 @@ Nie każdy kanał w playliście musi mieć dopasowany identyfikator w zewnętrzn
 ## Budowanie
 `python3 -m unittest discover -s tests -v`
 `python3 tools/build_repo.py`
+
+## Automatyczny monitoring streamów
+
+GitHub Actions uruchamia `Monitor public streams` codziennie o 07:23 UTC oraz ręcznie z zakładki Actions. Skrypt `tools/check_streams.py` sprawdza adresy HTTP już znajdujące się w obu playlistach i publikuje raport `stream-status.json`.
+
+Status `ODPOWIADA - HLS` oznacza jedynie, że serwer odpowiedział i zwrócił sygnaturę HLS. Nie gwarantuje obrazu, dźwięku, stałej dostępności ani prawa do publicznej redystrybucji. System nie wyciąga adresów z płatnych aplikacji i nie dopisuje automatycznie nowych kanałów do M3U.

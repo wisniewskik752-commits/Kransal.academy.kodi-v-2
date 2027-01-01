@@ -155,7 +155,7 @@ def show(category):
         xbmcplugin.addDirectoryItem(HANDLE, url(action="info", title="EPG i M3U"), li, False)
     elif category == "Bufor i odtwarzanie":
         xbmcgui.Dialog().textviewer("Bufor i odtwarzanie",
-            "Dodatek przekazuje strumień HLS do odtwarzacza Kodi. Bufor jest zarządzany przez Kodi i serwer transmisji. Nie ustawiamy agresywnego globalnego cache, bo na Androidzie może to powodować brak pamięci, przycięcia lub awarie. Stabilność zależy też od łącza i źródła.")
+            "Dodatek przekazuje strumień HLS do odtwarzacza Kodi. Przygotowano profil advancedsettings.xml z buforem pamięci 128 MiB, readfactor 4 i buffermode 1. Profil trzeba ręcznie skopiować do userdata/advancedsettings.xml i zrestartować Kodi. To duży bufor, ale nie gwarantuje braku przycięć; przy małej ilości wolnej pamięci może zwiększyć zużycie RAM. Jakość zależy też od łącza i serwera.")
     else:
         xbmcgui.Dialog().textviewer("KRASNAL ACADEMY",
             "KRASNAL ACADEMY udostępnia wyłącznie publiczne źródła i oficjalne serwisy. Pozycje płatne prowadzą do operatora i wymagają legalnego dostępu. Dodatek nie omija logowania, DRM ani abonamentów.")

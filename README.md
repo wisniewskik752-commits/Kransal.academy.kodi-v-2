@@ -46,4 +46,4 @@ W dodatku wybierz **Wyszukaj kanał** i wpisz nazwę. Wyszukiwarka pobiera aktua
 
 ## Mocniejszy bufor Kodi
 
-Plik `docs/advancedsettings.xml` ustawia bufor pamięci 128 MiB, `readfactor=4` i `buffermode=1`. Skopiuj go na urządzeniu do folderu profilu Kodi jako `userdata/advancedsettings.xml` (zachowaj nazwę) i uruchom Kodi ponownie. Duży bufor może pomóc przy krótkich wahaniach transferu, ale nie naprawi przeciążonego serwera ani wolnego łącza. Jeśli Kodi zacznie zamykać się z braku pamięci, zmniejsz `memorysize` do 64 MiB.
+Plik `docs/advancedsettings.xml` ustawia mocny bufor pamięci 256 MiB, `readfactor=8` i `buffermode=1`. Skopiuj go na urządzeniu do folderu profilu Kodi jako `userdata/advancedsettings.xml` (zachowaj nazwę) i uruchom Kodi ponownie. Duży bufor może pomóc przy krótkich wahaniach transferu, ale nie naprawi przeciążonego serwera ani wolnego łącza. Jeśli Kodi zacznie zamykać się z braku pamięci lub Android będzie ubijał aplikację, zmniejsz `memorysize` do 128 MiB (`134217728`), a w razie potrzeby do 64 MiB (`67108864`).

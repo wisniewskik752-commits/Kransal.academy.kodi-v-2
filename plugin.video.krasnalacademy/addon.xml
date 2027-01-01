@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.krasnalacademy" name="KRASNAL ACADEMY" version="0.5.0" provider-name="KRASNAL ACADEMY">
+<addon id="plugin.video.krasnalacademy" name="KRASNAL ACADEMY" version="0.6.0" provider-name="KRASNAL ACADEMY">
   <requires><import addon="xbmc.python" version="3.0.0"/></requires>
   <extension point="xbmc.python.pluginsource" library="main.py"><provides>video</provides></extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="pl_PL">Polska telewizja M3U, EPG, wyszukiwarka i katalog oficjalnych serwisów</summary>
-    <description lang="pl_PL">KRASNAL ACADEMY 0.5.0: odtwarzanie publicznych strumieni HLS z playlisty, wyszukiwarka, EPG XMLTV oraz oficjalne platformy TV i VOD. Usługi płatne są dostępne wyłącznie u operatorów.</description>
+    <description lang="pl_PL">KRASNAL ACADEMY 0.6.0: odtwarzanie publicznych strumieni HLS z playlisty, wyszukiwarka, EPG XMLTV oraz katalog oficjalnych platform TV, VOD i treści dla dzieci. Usługi płatne są dostępne wyłącznie u operatorów.</description>
     <platform>all</platform><license>MIT</license>
     <website>https://github.com/wisniewskik752-commits/Kransal.academy.kodi-v-2</website>
     <source>https://github.com/wisniewskik752-commits/Kransal.academy.kodi-v-2</source>

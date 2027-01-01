@@ -39,3 +39,11 @@ Nie każdy kanał w playliście musi mieć dopasowany identyfikator w zewnętrzn
 GitHub Actions uruchamia `Monitor public streams` codziennie o 07:23 UTC oraz ręcznie z zakładki Actions. Skrypt `tools/check_streams.py` sprawdza adresy HTTP już znajdujące się w obu playlistach i publikuje raport `stream-status.json`.
 
 Status `ODPOWIADA - HLS` oznacza jedynie, że serwer odpowiedział i zwrócił sygnaturę HLS. Nie gwarantuje obrazu, dźwięku, stałej dostępności ani prawa do publicznej redystrybucji. System nie wyciąga adresów z płatnych aplikacji i nie dopisuje automatycznie nowych kanałów do M3U.
+
+## Wyszukiwarka polskich kanałów
+
+W dodatku wybierz **Wyszukaj kanał** i wpisz nazwę. Wyszukiwarka pobiera aktualny katalog metadanych publicznych IPTV-ORG i filtruje kanały oznaczone jako Polska. Obejmuje nazwy kanałów bezpłatnych i premium, jeśli występują w katalogu. Wynik otwiera stronę nadawcy. Nie kopiuje automatycznie znalezionych adresów streamów do publicznej playlisty, ponieważ sam wpis w katalogu społecznościowym nie potwierdza prawa do dalszej redystrybucji.
+
+## Mocniejszy bufor Kodi
+
+Plik `docs/advancedsettings.xml` ustawia bufor pamięci 128 MiB, `readfactor=4` i `buffermode=1`. Skopiuj go na urządzeniu do folderu profilu Kodi jako `userdata/advancedsettings.xml` (zachowaj nazwę) i uruchom Kodi ponownie. Duży bufor może pomóc przy krótkich wahaniach transferu, ale nie naprawi przeciążonego serwera ani wolnego łącza. Jeśli Kodi zacznie zamykać się z braku pamięci, zmniejsz `memorysize` do 64 MiB.

@@ -68,9 +68,9 @@ def web_item(label, description, target):
     li.setInfo("video", {"title": label, "plot": description})
     xbmcplugin.addDirectoryItem(HANDLE, url(action="web", target=target, title=label), li, False)
 
-def stream_item(name, group, target):
+def stream_item(name, group, target, description=""):
     li = xbmcgui.ListItem(label=name)
-    li.setInfo("video", {"title": name, "genre": group})
+    li.setInfo("video", {"title": name, "genre": group, "plot": description})
     li.setProperty("IsPlayable", "true")
     li.setMimeType("application/vnd.apple.mpegurl")
     xbmcplugin.addDirectoryItem(HANDLE, url(action="play", target=target, title=name), li, False)
@@ -149,7 +149,7 @@ def show(category):
             else:
                 for name, network, target in matches:
                     desc = "Adres znaleziony w publicznym katalogu IPTV-ORG. Stream i prawo do retransmisji nie są potwierdzone. Odtwarzaj tylko, jeśli masz uprawnienie do korzystania z tego źródła."
-                    stream_item(name + (" (" + network + ")" if network else "") + " - STREAM NIEZWERYFIKOWANY", "Polska / źródło publicznego katalogu", target)
+                    stream_item(name + (" (" + network + ")" if network else "") + " - STREAM NIEZWERYFIKOWANY", "Polska / źródło publicznego katalogu", target, desc)
         for group, entries in PROVIDERS.items():
             for name, desc, target in entries:
                 if q and q in name.casefold():

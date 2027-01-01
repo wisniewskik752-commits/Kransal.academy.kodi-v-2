@@ -2,6 +2,8 @@
 """KRASNAL ACADEMY - legalny katalog i prosta telewizja M3U."""
 import sys
 import os
+import json
+import urllib.request
 import urllib.parse
 import xbmc
 import xbmcplugin
@@ -93,6 +95,32 @@ def root():
         folder(name, desc)
     finish()
 
+
+def discover_polish_channels(query):
+    """Search public channel metadata, including premium channel names; never harvest stream URLs."""
+    api = "https://iptv-org.github.io/api/channels.json"
+    try:
+        req = urllib.request.Request(api, headers={"User-Agent": "KRASNAL-ACADEMY/1.0"})
+        with urllib.request.urlopen(req, timeout=12) as response:
+            data = json.loads(response.read(8 * 1024 * 1024).decode("utf-8"))
+        matches = []
+        for channel in data:
+            if channel.get("country") != "PL":
+                continue
+            name = channel.get("name") or channel.get("id") or "Kanał"
+            network = channel.get("network") or ""
+            haystack = (name + " " + network + " " + channel.get("id", "")).casefold()
+            if query.casefold() not in haystack:
+                continue
+            website = channel.get("website") or "https://iptv-org.github.io/"
+            if not website.startswith("https://"):
+                website = "https://iptv-org.github.io/"
+            matches.append((name, network, website))
+        return matches[:80]
+    except Exception as exc:
+        xbmc.log("KRASNAL discovery error: " + str(exc), xbmc.LOGWARNING)
+        return None
+
 def show(category):
     if category == "Oglądaj telewizję":
         for name, group, target in CHANNELS:
@@ -102,6 +130,16 @@ def show(category):
         for name, group, target in CHANNELS:
             if q and q in name.casefold():
                 stream_item(name, group, target)
+        if q:
+            matches = discover_polish_channels(q)
+            if matches is None:
+                xbmcgui.Dialog().notification("KRASNAL ACADEMY", "Nie udało się pobrać katalogu kanałów.", xbmcgui.NOTIFICATION_WARNING, 5000)
+            elif not matches:
+                xbmcgui.Dialog().notification("KRASNAL ACADEMY", "Brak wyników w katalogu polskich kanałów.", xbmcgui.NOTIFICATION_INFO, 4000)
+            else:
+                for name, network, website in matches:
+                    desc = "Kanał z katalogu publicznych metadanych IPTV-ORG. " + (("Sieć: " + network + ". ") if network else "") + "Otwiera stronę nadawcy; adres M3U nie jest automatycznie kopiowany."
+                    web_item(name + (" (" + network + ")" if network else "") + " - katalog", desc, website)
         for group, entries in PROVIDERS.items():
             for name, desc, target in entries:
                 if q and q in name.casefold():

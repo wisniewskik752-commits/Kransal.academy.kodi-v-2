@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <advancedsettings>
   <cache>
-    <memorysize>134217728</memorysize>
-    <readfactor>4.0</readfactor>
+    <memorysize>268435456</memorysize>
+    <readfactor>8.0</readfactor>
     <buffermode>1</buffermode>
   </cache>
 </advancedsettings>

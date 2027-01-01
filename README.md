@@ -1,16 +1,30 @@
 # KRASNAL ACADEMY V2
 
-Dodatek Kodi z playlistą M3U, publicznymi transmisjami HLS, polskim EPG XMLTV i katalogiem oficjalnych usług TV/VOD.
+Dodatek Kodi z playlistą M3U, publicznymi transmisjami testowymi, polskim EPG XMLTV i katalogiem oficjalnych usług TV/VOD.
 
 ## Pliki
-- `krasnal.m3u` - publiczne strumienie testowe do odtwarzania w Kodi.
+- `krasnal.m3u` - playlista do odtwarzania w Kodi.
+- `plugin.video.krasnalacademy/resources/krasnal.m3u` - kopia playlisty używana przez dodatek.
 - `epg_sources.txt` - polskie źródła XMLTV: EPG.OVH.
-- ZIP dodatku zawiera kopię playlisty w `resources/krasnal.m3u`.
 
-## Ważne
-Playlista zawiera obecnie tylko dwa publiczne strumienie: 4FUN TV i TVT. Ich dostępność może się zmienić; nie gwarantujemy ciągłości działania. Nie dodajemy prywatnych ani nieautoryzowanych transmisji. Kanały premium są wskazywane przez oficjalne strony operatorów i wymagają legalnego pakietu.
+## Kanały dla dzieci - oficjalne źródła oglądania
 
-EPG:
+Poniższe odnośniki prowadzą do oficjalnych stron nadawców lub operatorów. To strony/aplikacje do oglądania, a nie adresy M3U do wklejenia w publiczną playlistę. Dostęp do części kanałów wymaga konta lub odpowiedniego pakietu.
+
+- **TVP ABC na żywo:** https://vod.tvp.pl/live,1/tvp-abc,399704
+- **TVP ABC / TVP ABC 2:** oficjalna aplikacja Kraina ABC: https://play.google.com/store/apps/details?id=pl.tvp.krainaAbc
+- **Disney Junior:** https://sweet.tv/pl-pl/tv/946-disney-junior
+- **Kanały dziecięce SWEET.TV:** https://sweet.tv/pl-pl/tv/dzieci-pl
+- **Lista kanałów TV Smart:** https://www.tvsmart.pl/pl/kanaly
+- **Lista kanałów Magenta TV:** https://www.t-mobile.pl/MagentaTV/pakiety-telewizyjne-lista-kanalow
+
+## Status playlisty
+
+W M3U znajdują się publiczne wpisy 4FUN TV i TVT oraz wpis Disney Junior oznaczony jako **NIEZWERYFIKOWANY STREAM**. Dodatkowe kanały dziecięce są na razie wpisami katalogowymi bez adresów M3U. Nie należy traktować ich jako działających transmisji.
+
+Kanały premium można oglądać przez oficjalne usługi operatorów po zalogowaniu i w ramach posiadanego pakietu. Nie publikujemy prywatnych adresów sesyjnych ani transmisji, których warunki nie zezwalają na dalsze publiczne udostępnianie.
+
+## EPG
 - https://epg.ovh/pl.xml
 - https://epg.ovh/plar.xml
 

@@ -44,6 +44,13 @@ PROVIDERS = {
         ("Polskie Radio", "Oficjalny serwis Polskiego Radia.", "https://www.polskieradio.pl/"),
         ("Polskie Radio Dzieciom", "Oficjalna antena i materiały dla dzieci.", "https://www.polskieradio.pl/18"),
     ],
+    "Dla dzieci (oficjalne)": [
+        ("Kraina ABC - TVP", "Oficjalne, bezpłatne bajki, programy i TV online dla dzieci.", "https://abc.tvp.pl/"),
+        ("TVP VOD - Dla dzieci", "Oficjalna kolekcja bajek i programów dla dzieci; dostępność tytułów może się zmieniać.", "https://vod.tvp.pl/"),
+        ("TVP VOD - bajki i filmy familijne", "Oficjalny katalog bajek i filmów familijnych.", "https://www.tvp.pl/rozrywka/dla-dzieci/swinka-peppa-strazak-sam-i-pszczolka-maja-bajki-i-filmy-dla-dzieci,90923507"),
+        ("Polskie Radio Dzieciom", "Oficjalne bajki, słuchowiska i audycje dla dzieci.", "https://www.polskieradio.pl/18"),
+        ("TVP ABC - YouTube", "Oficjalny kanał TVP ABC z materiałami dla dzieci.", "https://www.youtube.com/@tvpabc"),
+    ],
 }
 
 def url(**kwargs):
@@ -78,6 +85,7 @@ def root():
         ("VOD i materiały bezpłatne", "Legalne katalogi VOD."),
         ("Płatne platformy (oficjalne)", "Oficjalne usługi, wymagające odpowiedniego pakietu."),
         ("Radio", "Oficjalne stacje radiowe."),
+        ("Dla dzieci (oficjalne)", "Oficjalne bajki, programy i serwisy dla dzieci."),
         ("EPG i M3U", "Adresy playlisty i przewodnika XMLTV."),
         ("Bufor i odtwarzanie", "Informacje o buforowaniu w Kodi."),
         ("Informacje i zasady", "Źródła, ograniczenia i zasady korzystania."),

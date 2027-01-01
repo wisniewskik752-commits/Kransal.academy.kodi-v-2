@@ -80,7 +80,7 @@ def finish():
 
 def root():
     folder("Oglądaj telewizję", "Bezpośrednie, publiczne strumienie z dołączonej playlisty M3U.")
-    folder("Wyszukaj kanał i stream", "Wyszukaj kanał w katalogu KRASNAL.")
+    folder("Wyszukaj polskie streamy", "Wyszukaj kanał albo zostaw pole puste, aby wyświetlić wiele polskich streamów z publicznego katalogu, także kanałów premium jeśli są dostępne.")
     for name, desc in [
         ("Darmowa telewizja online", "Oficjalne serwisy z bezpłatnymi pozycjami."),
         ("Oficjalne serwisy TVP", "Oficjalne serwisy Telewizji Polskiej."),
@@ -96,25 +96,24 @@ def root():
     finish()
 
 
-def discover_polish_streams(query):
-    """Find public stream candidates for Polish channels; never bypass account/DRM access."""
+def discover_polish_streams(query=""):
+    """List public IPTV stream candidates for all Polish channels, or filter by query."""
     headers = {"User-Agent": "KRASNAL-ACADEMY/1.0"}
     try:
         def get_json(api, limit):
             req = urllib.request.Request(api, headers=headers)
-            with urllib.request.urlopen(req, timeout=18) as response:
+            with urllib.request.urlopen(req, timeout=20) as response:
                 return json.loads(response.read(limit).decode("utf-8"))
 
         channels = get_json("https://iptv-org.github.io/api/channels.json", 16 * 1024 * 1024)
         streams = get_json("https://iptv-org.github.io/api/streams.json", 32 * 1024 * 1024)
         channel_map = {}
         for channel in channels:
-            if channel.get("country") == "PL":
-                channel_id = channel.get("id")
-                if channel_id:
-                    channel_map[channel_id] = channel
+            if channel.get("country") == "PL" and channel.get("id"):
+                channel_map[channel["id"]] = channel
+        needle = (query or "").strip().casefold()
         matches = []
-        needle = query.casefold()
+        seen = set()
         for stream in streams:
             channel_id = stream.get("channel")
             channel = channel_map.get(channel_id)
@@ -123,10 +122,15 @@ def discover_polish_streams(query):
                 continue
             name = channel.get("name") or channel_id
             network = channel.get("network") or ""
-            if needle not in (name + " " + network + " " + channel_id).casefold():
+            if needle and needle not in (name + " " + network + " " + channel_id).casefold():
                 continue
+            key = (channel_id, target)
+            if key in seen:
+                continue
+            seen.add(key)
             matches.append((name, network, target))
-        return matches[:40]
+        matches.sort(key=lambda item: (item[0].casefold(), item[1].casefold()))
+        return matches[:250]
     except Exception as exc:
         xbmc.log("KRASNAL stream discovery error: " + str(exc), xbmc.LOGWARNING)
         return None
@@ -136,20 +140,19 @@ def show(category):
         for name, group, target in CHANNELS:
             stream_item(name, group, target)
     elif category == "Wyszukaj kanał":
-        q = xbmcgui.Dialog().input("Nazwa kanału").strip().casefold()
+        q = xbmcgui.Dialog().input("Nazwa kanału (puste = wszystkie polskie streamy)").strip().casefold()
         for name, group, target in CHANNELS:
-            if q and q in name.casefold():
-                stream_item(name, group, target)
-        if q:
-            matches = discover_polish_streams(q)
-            if matches is None:
-                xbmcgui.Dialog().notification("KRASNAL ACADEMY", "Nie udało się pobrać listy streamów.", xbmcgui.NOTIFICATION_WARNING, 5000)
-            elif not matches:
-                xbmcgui.Dialog().notification("KRASNAL ACADEMY", "Nie znaleziono publicznego kandydata streamu dla tego kanału.", xbmcgui.NOTIFICATION_INFO, 4000)
-            else:
-                for name, network, target in matches:
-                    desc = "Adres znaleziony w publicznym katalogu IPTV-ORG. Stream i prawo do retransmisji nie są potwierdzone. Odtwarzaj tylko, jeśli masz uprawnienie do korzystania z tego źródła."
-                    stream_item(name + (" (" + network + ")" if network else "") + " - STREAM NIEZWERYFIKOWANY", "Polska / źródło publicznego katalogu", target, desc)
+            if not q or q in name.casefold():
+                stream_item(name, group, target, "Wpis z playlisty dodatku.")
+        matches = discover_polish_streams(q)
+        if matches is None:
+            xbmcgui.Dialog().notification("KRASNAL ACADEMY", "Nie udało się pobrać katalogu streamów.", xbmcgui.NOTIFICATION_WARNING, 5000)
+        elif not matches:
+            xbmcgui.Dialog().notification("KRASNAL ACADEMY", "Brak pasujących polskich streamów w katalogu.", xbmcgui.NOTIFICATION_INFO, 4000)
+        else:
+            for name, network, target in matches:
+                desc = "Kandydat z publicznego katalogu IPTV-ORG. Adres, działanie i prawo do retransmisji nie są zweryfikowane. Kanały płatne pojawią się tylko wtedy, gdy katalog zawiera publiczny adres; wyszukiwarka nie omija abonamentu ani DRM."
+                stream_item(name + (" (" + network + ")" if network else "") + " - STREAM NIEZWERYFIKOWANY", "Polska / publiczny katalog", target, desc)
         for group, entries in PROVIDERS.items():
             for name, desc, target in entries:
                 if q and q in name.casefold():

@@ -37,6 +37,8 @@ def main():
 
     repository_zip = next(a for a, m in built if ET.parse(m).getroot().attrib["id"] == "repository.krasnalacademy")
     plugin_zip = next(a for a, m in built if ET.parse(m).getroot().attrib["id"] == "plugin.video.krasnalacademy")
+    plugin_version = ET.parse(ROOT / "plugin.video.krasnalacademy" / "addon.xml").getroot().attrib["version"]
+    repository_version = ET.parse(ROOT / "repository.krasnalacademy" / "addon.xml").getroot().attrib["version"]
     # Keep both installable ZIPs visible at the Pages root as well as in Kodi's datadir.
     shutil.copy2(repository_zip, DIST / repository_zip.name)
     shutil.copy2(plugin_zip, DIST / plugin_zip.name)
@@ -86,7 +88,7 @@ a.secondary{background:#34445d}.note{font-size:.92rem;color:#cbd3e1}
 <a class="secondary" href="epg_sources.txt">Źródła EPG</a>
 <a class="secondary" href="addons.xml">Lista dodatków (addons.xml)</a>
 </section>
-</main></body></html>""", encoding="utf-8")
+</main></body></html>""".replace("plugin.video.krasnalacademy-0.5.0.zip", plugin_zip.name).replace("repository.krasnalacademy-0.2.0.zip", repository_zip.name), encoding="utf-8")
     print(f"Repository built in {DIST}")
 
 if __name__ == "__main__":

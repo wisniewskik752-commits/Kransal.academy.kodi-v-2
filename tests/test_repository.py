@@ -43,6 +43,7 @@ class RepositoryTests(unittest.TestCase):
                 build_repo.DIST = Path(tmp) / "dist"
                 build_repo.main()
                 dist = build_repo.DIST
+                plugin_version = ET.parse(ROOT / "plugin.video.krasnalacademy" / "addon.xml").getroot().attrib["version"]
                 index = dist / "addons.xml"
                 checksum = dist / "addons.xml.md5"
                 self.assertTrue(index.is_file())
@@ -63,7 +64,7 @@ class RepositoryTests(unittest.TestCase):
                         if addon_id == "plugin.video.krasnalacademy":
                             self.assertIn(f"{addon_id}/main.py", names)
                             self.assertIn(f"{addon_id}/resources/krasnal.m3u", names)
-                plugin_root_zip = dist / "plugin.video.krasnalacademy-0.5.0.zip"
+                plugin_root_zip = dist / f"plugin.video.krasnalacademy-{plugin_version}.zip"
                 repository_zip = dist / "repository.krasnalacademy-0.2.0.zip"
                 self.assertTrue(plugin_root_zip.is_file())
                 self.assertTrue(repository_zip.is_file())
@@ -77,12 +78,12 @@ class RepositoryTests(unittest.TestCase):
                 self.assertTrue((dist / ".nojekyll").is_file())
                 zip_index = (dist / "zips" / "index.html").read_text(encoding="utf-8")
                 self.assertIn("repository.krasnalacademy-0.2.0.zip", zip_index)
-                self.assertIn("plugin.video.krasnalacademy-0.5.0.zip", zip_index)
+                self.assertIn(f"plugin.video.krasnalacademy-{plugin_version}.zip", zip_index)
                 landing = (dist / "index.html").read_text(encoding="utf-8")
                 self.assertIn("repository.krasnalacademy-0.2.0.zip", landing)
                 self.assertIn("nie udostępnia listy katalogu", landing)
                 self.assertIn("Pobierz ZIP repozytorium", landing)
-                self.assertIn("plugin.video.krasnalacademy-0.5.0.zip", landing)
+                self.assertIn(f"plugin.video.krasnalacademy-{plugin_version}.zip", landing)
                 self.assertIn("krasnal.m3u", landing)
             finally:
                 build_repo.DIST = original_dist
